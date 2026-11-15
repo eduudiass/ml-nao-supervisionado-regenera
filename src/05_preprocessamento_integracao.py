@@ -5,7 +5,7 @@ from sklearn.impute import KNNImputer
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans, AgglomerativeClustering
 
-# Caminhos iguais aos arquivos anteriores do projeto
+# Caminho igual
 RAIZ = Path(__file__).resolve().parent.parent
 DADOS = RAIZ / "data" / "Data_REG.tsv"
 
