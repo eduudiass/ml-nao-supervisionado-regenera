@@ -53,9 +53,9 @@ for c in X_proc_padrao.columns:
 X_ativ_padrao = X_proc_padrao[atividades].copy()
 X_morf_padrao = X_proc_padrao[colunas_morf].copy()
 
-# -------------------------------------------------------------------------
-# CENÁRIO 2: Sem usar o log1p nas atividades 14, 15 e 23
-# -------------------------------------------------------------------------
+# ---
+# 2° Cenário - Sem log1 nas assimétricas (14, 15, 23)
+# ---
 scaler = StandardScaler()
 imputador = KNNImputer(n_neighbors=5)
 
@@ -63,9 +63,9 @@ A_sem_log_scaled = scaler.fit_transform(A_bruto)
 A_sem_log_imp = pd.DataFrame(imputador.fit_transform(A_sem_log_scaled), columns=atividades)
 X_sem_log = pd.concat([A_sem_log_imp, X_morf_padrao], axis=1)
 
-# -------------------------------------------------------------------------
-# CENÁRIO 3: Sem importar a ordem no "&" (usando peso 0.5 e 0.5 em vez de 0.7 e 0.3)
-# -------------------------------------------------------------------------
+# ---
+# 3° Cenário - Sem importar a ordem no "&" (usando peso 0.5 e 0.5 em vez de 0.7 e 0.3)
+# ---
 X_morf_sem_ordem = X_morf_padrao.copy()
 # Onde tinha peso 0.7*1.5 (1.05) ou 0.3*1.5 (0.45), passamos ambos para 0.5*1.5 (0.75)
 for col in X_morf_sem_ordem.columns:
@@ -76,17 +76,17 @@ for col in X_morf_sem_ordem.columns:
 
 X_sem_ordem = pd.concat([X_ativ_padrao, X_morf_sem_ordem], axis=1)
 
-# -------------------------------------------------------------------------
-# CENÁRIO 4: Passando StandardScaler em tudo de uma vez (inflando dummies raras)
-# -------------------------------------------------------------------------
+# ---
+# 4° Cenário - Passando StandardScaler em tudo de uma vez
+# ---
 X_scaler_total = pd.DataFrame(
     StandardScaler().fit_transform(X_proc_padrao),
     columns=X_proc_padrao.columns
 )
 
-# -------------------------------------------------------------------------
-# Avaliando os 4 cenários um por um
-# -------------------------------------------------------------------------
+# ---
+# Avaliando os 4 cenários um a um
+# ---
 km_base = KMeans(n_clusters=4, random_state=42, n_init=20).fit_predict(X_proc_padrao)
 mask_gram = df["GRAM_limpo"].notna()
 
