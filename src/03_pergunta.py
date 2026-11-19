@@ -20,7 +20,7 @@ atividades = [f"Atividade {i:02d}" for i in range(1, 24)]
 A = df[atividades].replace({"Positivo": "1", "Negativo": "0"}).apply(pd.to_numeric, errors="coerce")
 ID = pd.to_numeric(df["n°"], errors="coerce")
 
-# Efeito de lote: as atividades mudam conforme o ID?
+# efeito de lote: as atividades mudam conforme o ID?
 lote = []
 for c in atividades:
     ok = A[c].notna() & ID.notna()
@@ -47,7 +47,7 @@ plt.savefig(FIGURAS / "lote_atividades_por_id.png", dpi=150, bbox_inches="tight"
 plt.show()
 plt.close()
 
-# Atividades por GRAM
+# atividades por GRAM
 medias = A.groupby(df["GRAM_limpo"]).mean().T
 medias["p_kruskal"] = [
     kruskal(*[A[c][(df["GRAM_limpo"] == g) & A[c].notna()]

@@ -7,30 +7,9 @@ from sklearn.cluster import KMeans, AgglomerativeClustering
 
 # Caminho igual
 RAIZ = Path(__file__).resolve().parent.parent
-DADOS = RAIZ / "data" / "Data_REG.tsv"
 
-# Leitura dos dados e aplicação da limpeza do arquivo 04
-df = pd.read_csv(DADOS, sep="\t", na_values=["NA", ""])
-
-df["GRAM_limpo"] = (
-    df["GRAM"].str.strip().str.lower()
-    .map({"negativo": "Negativo", "positivo": "Positivo",
-          "positiva": "Positivo", "levedura": "Levedura"})
-)
-
-df["Atividade 23"] = df["Atividade 23"].replace({"#NÚM!": np.nan})
-
-df["n°"] = df["n°"].astype(str)
-df.loc[111, "n°"] = "1551a"
-df.loc[112, "n°"] = "1551b"
-df["id_duplicado"] = df["n°"].isin(["1551a", "1551b"])
-
-df.loc[277, ["Cor", "Cores"]] = np.nan
-df.loc[df["n°"].isin(["1831", "1836", "1838", "1846"]),
-       ["Cor", "Cores", "Borda", "Textura", "Forma", "Brilho", "Muco", "Relevo"]] = np.nan
-
-# Limpeza extra das respostas da professora
-df["Cores"] = df["Cores"].replace({"OBS": np.nan, "20": np.nan, "6;2": "6 & 2"})
+# Leitura dos dados já limpos pelo script 04
+df = pd.read_csv(RAIZ / "data" / "Data_REG_limpo.csv")
 df["Cor"] = pd.to_numeric(df["Cor"], errors="coerce")
 
 # Separando a coluna Cor (1 vira 0.0, 2 vira 1.0)
